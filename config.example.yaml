@@ -1,0 +1,52 @@
+project:
+  name: "signal-weaver"
+  language: "zh-CN"
+  data_dir: "./data"
+  output_dir: "./output"
+
+source:
+  # Bilibili is the first built-in adapter. Add more adapters under signal_weaver/sources/.
+  type: "bilibili"
+  # Example: https://space.bilibili.com/3493269313098089
+  url: "https://space.bilibili.com/3493269313098089"
+  max_items: 3
+
+bilibili:
+  cookies_file: "${BILIBILI_COOKIES_FILE}"
+
+media:
+  download_audio: true
+  download_subtitles: true
+  subtitle_languages: ["zh-Hans", "zh-CN", "zh", "en"]
+
+transcription:
+  enabled: true
+  model_size: "small"
+  device: "auto"
+  compute_type: "auto"
+  language: "zh"
+
+llm:
+  provider: "anthropic"  # anthropic | gemini | mock
+  anthropic_model: "claude-3-5-sonnet-latest"
+  gemini_model: "gemini-1.5-pro"
+  batch_size: 1
+  max_transcript_chars: 45000
+
+distillation:
+  creator: "example-creator"
+  domain: "knowledge, cognition, methodology"
+  include_quotes: true
+  prompt_style: "methodology_extraction"
+
+export:
+  obsidian:
+    enabled: true
+    vault_path: "./obsidian-vault"
+    folder: "SignalWeaver/CreatorDistillation"
+  feishu:
+    enabled: false
+  skill:
+    enabled: true
+    name: "signal-weaver"
+    output_file: "./output/女娲.skill.json"

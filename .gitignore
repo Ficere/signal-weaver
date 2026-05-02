@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+cookies.txt
+data/
+output/
+obsidian-vault/
+dist/
+build/
+*.egg-info/

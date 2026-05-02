@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "signal-weaver"
+version = "0.1.0"
+description = "Creator content signal distillation and skill weaving framework."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "yt-dlp>=2025.1.15",
+  "faster-whisper>=1.1.0",
+  "anthropic>=0.45.0",
+  "google-generativeai>=0.8.3",
+  "requests>=2.32.3",
+  "python-dotenv>=1.0.1",
+  "pydantic>=2.10.0",
+  "PyYAML>=6.0.2",
+  "tqdm>=4.67.1",
+]
+
+[project.scripts]
+signal-weaver = "signal_weaver.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["signal_weaver*"]
